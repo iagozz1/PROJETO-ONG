@@ -1,0 +1,3 @@
+- Botão de gerar Pix funcionando
+- Adicionado a parte de estatísticas da ONG
+- Mudança nos visuais, animações.
