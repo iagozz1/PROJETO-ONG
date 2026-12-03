@@ -36,3 +36,27 @@ card.addEventListener("submit", (e) =>{
 
   });
 });
+
+const contadores = document.querySelectorAll(".contador");
+
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    if (!entrada.isIntersecting) return;
+
+    const el = entrada.target;
+    const alvo = Number(el.dataset.alvo);
+    const duracao = 1500;
+    const inicio = performance.now();
+
+    function animar(agora) {
+      const progresso = Math.min((agora - inicio) / duracao, 1);
+      el.textContent = Math.floor(progresso * alvo);
+      if (progresso < 1) requestAnimationFrame(animar);
+    }
+
+    requestAnimationFrame(animar);
+    observador.unobserve(el);
+  });
+});
+
+contadores.forEach((c) => observador.observe(c));
